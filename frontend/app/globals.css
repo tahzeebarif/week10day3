@@ -1,0 +1,193 @@
+@import "tailwindcss";
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+}
+
+/* ─── CSS Variables ─────────────────────────────────────── */
+:root {
+  --bg-main: #0B0F19; /* Deep space */
+  --bg-card: #131B2A; /* Slightly lighter card */
+  --bg-surface: #1E293B; /* Surface elements */
+  
+  --accent-1: #10B981; /* Neon Emerald */
+  --accent-2: #06B6D4; /* Neon Cyan */
+  
+  --text-primary: #F8FAFC;
+  --text-secondary: #94A3B8;
+  --border-light: rgba(255,255,255,0.08);
+  --border-focus: rgba(16,185,129,0.4);
+}
+
+/* ─── Scrollbar ─────────────────────────────────────────── */
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.25); }
+
+/* ─── Keyframes ─────────────────────────────────────────── */
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50%       { transform: translateY(-8px) rotate(1deg); }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes gradient-shift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(20px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes text-shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+/* ─── Animation classes ─────────────────────────────────── */
+.animate-float          { animation: float 4s ease-in-out infinite; }
+.animate-slide-up       { animation: slide-up 0.55s cubic-bezier(.22,1,.36,1) forwards; }
+.animate-fade-in        { animation: fade-in 0.4s ease-out forwards; }
+.animate-gradient       { animation: gradient-shift 5s ease infinite; background-size: 200% 200%; }
+.animate-card-in        { animation: card-in 0.55s cubic-bezier(.22,1,.36,1) forwards; }
+
+/* ─── Delays ────────────────────────────────────────────── */
+.delay-75  { animation-delay: 0.075s; }
+.delay-100 { animation-delay: 0.1s; }
+.delay-150 { animation-delay: 0.15s; }
+.delay-200 { animation-delay: 0.2s; }
+.delay-300 { animation-delay: 0.3s; }
+
+/* ─── Glass morphism (Dark Mode) ────────────────────────── */
+.glass {
+  background: rgba(19, 27, 42, 0.6);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-light);
+}
+
+.glass-solid {
+  background: rgba(19, 27, 42, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border-light);
+}
+
+/* ─── Gradient text ─────────────────────────────────────── */
+.gradient-text {
+  background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.shimmer-text {
+  background: linear-gradient(90deg, #94a3b8 0%, #ffffff 30%, #94a3b8 50%, #ffffff 70%, #94a3b8 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: text-shimmer 3s linear infinite;
+}
+
+/* ─── Glow effects ──────────────────────────────────────── */
+.glow-accent { 
+  box-shadow: 0 0 24px rgba(16,185,129,0.15), 0 0 48px rgba(6,182,212,0.1); 
+}
+
+/* ─── Shimmer loading ───────────────────────────────────── */
+.shimmer {
+  background: linear-gradient(90deg, #131b2a 25%, #1e293b 50%, #131b2a 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s infinite;
+}
+
+/* ─── Card hover ────────────────────────────────────────── */
+.card-hover {
+  transition: transform 0.3s cubic-bezier(.22,1,.36,1), box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.4), 0 0 0 1px rgba(16,185,129,0.3);
+  border-color: rgba(16,185,129,0.3);
+}
+
+/* ─── Noise texture overlay ─────────────────────────────── */
+.noise::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+/* ─── Button gradients ──────────────────────────── */
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+  color: #fff;
+  border: none;
+  box-shadow: 0 4px 16px rgba(16,185,129,0.25);
+  transition: all 0.3s ease;
+}
+.btn-primary:not(:disabled):hover {
+  box-shadow: 0 6px 24px rgba(16,185,129,0.4);
+  transform: translateY(-1px);
+}
+.btn-primary:not(:disabled):active {
+  transform: translateY(1px);
+}
+
+.btn-secondary {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  color: var(--text-primary);
+  transition: all 0.3s ease;
+}
+.btn-secondary:not(:disabled):hover {
+  border-color: rgba(255,255,255,0.2);
+  background: var(--bg-surface);
+}
+
+/* Input fields */
+.input-dark {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  color: var(--text-primary);
+  transition: all 0.2s ease;
+}
+.input-dark:focus {
+  border-color: var(--accent-1);
+  box-shadow: 0 0 0 3px var(--border-focus);
+  outline: none;
+}
+.input-dark::placeholder {
+  color: var(--text-secondary);
+}
